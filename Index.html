@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechPortal Elite</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="logo">TechPortal Elite</div>
+    <button id="hamburger">&#9776;</button>
+    <div id="overlay"></div>
+    <nav class="nav-links">
+      <ul class="categories">
+        <li data-category="technology" class="active">Todas</li>
+        <li data-category="AI">AI</li>
+        <li data-category="smartphones">Smartphones</li>
+        <li data-category="gadgets">Gadgets</li>
+      </ul>
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Buscar notícias...">
+        <button id="search-btn">🔍</button>
+      </div>
+      <button id="dark-toggle">🌓</button>
+    </nav>
+  </header>
+
+  <section class="carousel">
+    <button class="carousel-btn prev">◀</button>
+    <div class="carousel-track"></div>
+    <button class="carousel-btn next">▶</button>
+  </section>
+
+  <main id="news-container"></main>
+
+  <div class="load-more-container">
+    <button id="load-more-btn">Carregar mais</button>
+  </div>
+
+  <footer>
+    <p>© 2026 TechPortal Elite</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

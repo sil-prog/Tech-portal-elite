@@ -1,48 +1,53 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TechPortal Elite</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weather Ultra</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <header>
-    <div class="logo">TechPortal Elite</div>
-    <button id="hamburger">&#9776;</button>
-    <div id="overlay"></div>
-    <nav class="nav-links">
-      <ul class="categories">
-        <li data-category="technology" class="active">Todas</li>
-        <li data-category="AI">AI</li>
-        <li data-category="smartphones">Smartphones</li>
-        <li data-category="gadgets">Gadgets</li>
-      </ul>
-      <div class="search-bar">
-        <input type="text" id="search-input" placeholder="Buscar notícias...">
-        <button id="search-btn">🔍</button>
-      </div>
-      <button id="dark-toggle">🌓</button>
-    </nav>
-  </header>
 
-  <section class="carousel">
-    <button class="carousel-btn prev">◀</button>
-    <div class="carousel-track"></div>
-    <button class="carousel-btn next">▶</button>
-  </section>
+<div class="container">
 
-  <main id="news-container"></main>
+<h1>🌦️ Weather Ultra</h1>
 
-  <div class="load-more-container">
-    <button id="load-more-btn">Carregar mais</button>
-  </div>
+<div class="search">
+<input id="cidade" placeholder="Digite a cidade">
+<button onclick="buscarTempo()">🔍</button>
+<button onclick="localizacao()">📍</button>
+</div>
 
-  <footer>
-    <p>© 2026 TechPortal Elite</p>
-  </footer>
+<!-- Clima Animado -->
+<div class="clima-animado">
+  <div class="sol"></div>
+  <div class="raios"></div>
+  <div class="nuvem nuvem1"></div>
+  <div class="nuvem nuvem2"></div>
+  <div class="chuva"></div>
+  <div class="neve"></div>
+</div>
 
-  <script src="script.js"></script>
+<div id="climaAtual"></div>
+
+<h2>⏰ Clima por hora</h2>
+<div id="horas"></div>
+
+<h2>📅 Próximos dias</h2>
+<div id="previsao"></div>
+
+<h2>📊 Temperatura</h2>
+<canvas id="grafico"></canvas>
+
+<h2>🌍 Mapa meteorológico</h2>
+<iframe width="100%" height="250" src="https://openweathermap.org/weathermap?basemap=map&cities=true&layer=temperature&lat=0&lon=0&zoom=2"></iframe>
+
+<h2>🌧️ Radar de chuva</h2>
+<iframe width="100%" height="250" src="https://embed.windy.com/embed2.html?lat=0&lon=0&zoom=3&level=surface&overlay=rain"></iframe>
+
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>

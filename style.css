@@ -1,0 +1,202 @@
+/* Básico e responsivo */
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+transition: background 1s ease;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:20px;
+width:360px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.2);
+animation:fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(20px)}
+to{opacity:1; transform:translateY(0)}
+}
+
+.search{
+display:flex;
+justify-content:center;
+margin-bottom:20px;
+}
+
+input{
+padding:10px;
+width:65%;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px;
+margin-left:5px;
+border:none;
+background:#0077ff;
+color:white;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#005ad1;
+}
+
+#climaAtual img{
+width:80px;
+}
+
+.info{
+display:flex;
+justify-content:space-around;
+margin-top:10px;
+}
+
+.card{
+background:#f3f3f3;
+padding:10px;
+border-radius:10px;
+width:70px;
+font-size:13px;
+}
+
+#horas{
+display:flex;
+overflow-x:auto;
+}
+
+.hora{
+background:#f3f3f3;
+padding:10px;
+margin-right:10px;
+border-radius:10px;
+min-width:70px;
+font-size:12px;
+}
+
+#previsao{
+display:flex;
+justify-content:space-between;
+margin-top:10px;
+}
+
+.dia{
+background:#f3f3f3;
+padding:10px;
+border-radius:10px;
+width:60px;
+font-size:12px;
+}
+
+iframe{
+border:none;
+border-radius:10px;
+margin-top:10px;
+}
+
+.dark{
+background:#1e1e1e;
+color:white;
+}
+
+.dark .container{
+background:#2b2b2b;
+}
+
+/* Animacoes avançadas */
+.clima-animado{
+position:relative;
+width:100%;
+height:150px;
+margin:15px 0;
+overflow:hidden;
+}
+
+.sol{
+width:60px;
+height:60px;
+background:yellow;
+border-radius:50%;
+position:absolute;
+top:20px;
+left:50%;
+margin-left:-30px;
+animation:rotacao 20s linear infinite;
+box-shadow:0 0 30px yellow;
+display:none;
+}
+
+.raios{
+position:absolute;
+width:100px;
+height:100px;
+border-radius:50%;
+top:10px;
+left:50%;
+margin-left:-50px;
+box-shadow:0 0 30px yellow,0 0 60px yellow;
+animation:brilho 2s infinite alternate;
+display:none;
+}
+
+@keyframes rotacao{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+@keyframes brilho{0%{opacity:0.5;}100%{opacity:1;}}
+
+.nuvem{
+width:100px;
+height:60px;
+background:#fff;
+border-radius:50%;
+position:absolute;
+opacity:0.8;
+display:none;
+}
+.nuvem:before, .nuvem:after{
+content:"";
+position:absolute;
+background:#fff;
+width:60px;height:60px;
+border-radius:50%;
+}
+.nuvem:before{top:-30px; left:10px;}
+.nuvem:after{top:-20px; left:30px;}
+.nuvem1{animation:nuvemMove 60s linear infinite; left:-120px; top:20px;}
+.nuvem2{animation:nuvemMove 80s linear infinite; left:-150px; top:60px;}
+@keyframes nuvemMove{0%{transform:translateX(0);}100%{transform:translateX(500px);}}
+
+.chuva{
+position:absolute;
+width:2px;
+height:60px;
+background:skyblue;
+top:50px;
+left:50%;
+animation:chuvaAnim 0.5s linear infinite;
+opacity:0.5;
+display:none;
+}
+@keyframes chuvaAnim{0%{transform:translateY(0);}100%{transform:translateY(100px);}}
+
+.neve{
+position:absolute;
+width:5px;
+height:5px;
+background:white;
+border-radius:50%;
+top:0;
+left:30%;
+animation:neveAnim 3s linear infinite;
+display:none;
+}
+@keyframes neveAnim{0%{transform:translateY(0);}100%{transform:translateY(150px);}}
